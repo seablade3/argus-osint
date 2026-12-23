@@ -1,0 +1,35 @@
+{
+  "name": "argus-osint",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "description": "ARGUS — one autonomous console for Sherlock, Maigret, Holehe, theHarvester, SpiderFoot and passive public-record lookups.",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c yellow,cyan \"node server/index.mjs\" \"vite\"",
+    "server": "node server/index.mjs",
+    "build": "tsc -b && vite build",
+    "start": "node server/index.mjs",
+    "preview": "vite preview",
+    "check": "tsc -b"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/instrument-serif": "^5.2.5",
+    "@fontsource/space-grotesk": "^5.2.8",
+    "express": "^5.1.0",
+    "libphonenumber-js": "^1.12.8",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5"
+  }
+}

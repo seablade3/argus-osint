@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.tools-venv/
+.tools-harvester-venv/
+.tools-spiderfoot-venv/
+tools/
+*.log
+.env
+.DS_Store

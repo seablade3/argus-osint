@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: argus-osint
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ARGUS_PUBLIC
+        value: "1"
+      - key: ARGUS_HOST
+        value: "0.0.0.0"
+      # Add these in the Render dashboard or as Blueprint secrets. All are optional.
+      - key: EXA_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: HIBP_API_KEY
+        sync: false
+      - key: SEARXNG_URL
+        sync: false
