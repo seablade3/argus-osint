@@ -1,0 +1,21 @@
+name: Import ARGUS source
+on:
+  push:
+    paths:
+      - .github/workflows/import-source.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and unpack source
+        run: |
+          curl -fsSL https://litter.catbox.moe/jndi0e.gz -o /tmp/argus-source.tar.gz
+          tar -xzf /tmp/argus-source.tar.gz -C .
+          git config user.name "seablade3"
+          git config user.email "105876140+seablade3@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish ARGUS 1.1.0 source"
+          git push
